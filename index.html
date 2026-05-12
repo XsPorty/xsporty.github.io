@@ -5,25 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Happy Anniversary 💖</title>
   
-  <!-- โหลด Tailwind CSS และ DaisyUI -->
   <link href="https://cdn.jsdelivr.net/npm/daisyui@4.10.2/dist/full.min.css" rel="stylesheet" type="text/css" />
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
-    /* ตั้งค่า Post-it ให้ดูสมจริง */
     .post-it {
-      background-color: #fef08a; /* สีเหลือง */
+      background-color: #fef08a;
       box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.1);
       transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
     }
     
-    /* เอฟเฟกต์ตอนชี้หรือแตะ โพสต์อิทจะตั้งตรงและเด้งขึ้นมา */
     .post-it:hover, .post-it:focus, .post-it:active {
       transform: scale(1.03) rotate(0deg) translateY(-5px) !important;
       box-shadow: 5px 15px 25px rgba(0, 0, 0, 0.15);
     }
 
-    /* แอนิเมชันตอนเปิดข้อความ */
     .fade-in {
       animation: fadeIn 0.4s ease-out forwards;
     }
@@ -32,38 +28,49 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* ลูกเล่นให้ดอกไม้เด้งดึ๋งได้นิดหน่อยตอนแตะ */
     .flower-emoji {
       transition: transform 0.3s ease;
     }
     .flower-emoji:hover {
       transform: scale(1.1) rotate(5deg);
     }
+
+    /* สไตล์สำหรับกรอบรูปโพลาลอยด์ */
+    .polaroid {
+      background-color: #ffffff;
+      padding: 12px 12px 45px 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      transform: rotate(-3deg);
+      transition: transform 0.3s ease;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
   </style>
 </head>
 <body class="min-h-screen bg-base-200 flex items-center justify-center p-4 sm:p-8 font-sans overflow-x-hidden">
 
-  <!-- กล่องหลัก: จัดเรียง Flex บน-ล่างในมือถือ (flex-col) และ ซ้าย-ขวาในจอใหญ่ (md:flex-row) -->
   <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 w-full max-w-5xl">
     
-    <!-- ส่วนของดอกไม้ Emoji -->
-    <div class="relative z-10 flex items-center justify-center">
-      <!-- ขนาด Emoji จะปรับตามหน้าจอ (text-8xl สำหรับมือถือ, text-[180px] สำหรับคอม) -->
-      <span class="flower-emoji text-8xl sm:text-9xl md:text-[180px] leading-none drop-shadow-2xl cursor-default select-none">
+    <!-- ส่วนของดอกไม้ Emoji (เพิ่ม onclick เรียกฟังก์ชันเปิดรูป) -->
+    <div class="relative z-10 flex flex-col items-center justify-center">
+      <span class="flower-emoji text-8xl sm:text-9xl md:text-[180px] leading-none drop-shadow-2xl cursor-pointer select-none" 
+            onclick="togglePolaroid()">
         🌼
+      </span>
+      <!-- ข้อความใบ้ให้กดที่ดอกไม้ -->
+      <span class="text-gray-500 text-sm mt-4 font-medium animate-pulse cursor-pointer" onclick="togglePolaroid()">
+        คลิกที่ดอกไม้สิ 👆
       </span>
     </div>
 
     <!-- ส่วนของ Post-it -->
-    <!-- ปรับขนาดความกว้าง-สูง ให้พอดี (aspect-square เพื่อให้เป็นจตุรัสเสมอ) -->
     <div id="postIt" 
          class="post-it relative w-[260px] h-[260px] sm:w-[300px] sm:h-[300px] rounded-sm rounded-br-3xl flex flex-col items-center justify-center p-5 sm:p-8 cursor-pointer transform rotate-3 z-20"
          onclick="toggleMessage()">
       
-      <!-- หมุดปัก Post-it -->
       <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-error shadow-md border-2 border-red-800 opacity-90"></div>
 
-      <!-- สถานะ: 1. ก่อนคลิก -->
       <div id="unopenedState" class="text-center w-full flex flex-col items-center justify-center h-full fade-in">
         <div class="badge badge-error text-white gap-2 mb-4 p-3 sm:p-4 text-xs sm:text-sm font-bold shadow-sm">
           <span class="text-base">💖</span> โน้ตปริศนา
@@ -73,14 +80,13 @@
         </p>
       </div>
 
-      <!-- สถานะ: 2. หลังคลิก (ข้อความที่ซ่อนไว้) -->
       <div id="openedState" class="hidden text-center flex-col items-center justify-center h-full w-full">
         <h3 class="text-lg sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">สุขสันต์วันครบรอบ! 🎉</h3>
         <p class="text-gray-800 text-xs sm:text-base leading-relaxed font-medium">
           ขอบคุณที่บี๋ที่น่ารักกับเค้ามาโดยตลอดน้าาา<br>
           เค้าคิดถึงบี๋ทุกวันเลยยยย อยากให้บี๋ไม่ป่วยยรักตะเองมากๆนะคั้บบบ<br>
           เค้ารู้สึกมีเธอในทุกๆวันมันดีมากกเลย เค้าไม่เคยที่จะเบื่อตัวเลย เค้าชอบมากๆด้วยซ้ำ<br>
-          ขอบคุณที่เป็นบี๋ของเค้าและให้เค้าเป็นแฟนบี๋นะคะ เลิฟมากๆเลยยยยยยยยยย 💖<br> 
+          ขอบคุณที่เป็นบี๋ของเค้าและให้เค้าเป็นแฟนบี๋นะคะ เลิฟมากๆเลยยยยยยยยยย 💖<br>
           <span class="block mt-2 font-bold text-error">รักนะ 💖</span>
         </p>
       </div>
@@ -88,27 +94,59 @@
     </div>
   </div>
 
-  <!-- สคริปต์ทำงาน -->
+  <!-- Modal สำหรับโชว์รูปโพลาลอยด์ (ซ่อนไว้เป็นค่าเริ่มต้น) -->
+  <div id="polaroidOverlay" 
+       class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm transition-opacity"
+       onclick="togglePolaroid()">
+    
+    <!-- พื้นที่กรอบรูป -->
+    <div class="polaroid fade-in w-72 sm:w-80 md:w-96 cursor-default" 
+         onclick="event.stopPropagation()"> <!-- ป้องกันการกดที่รูปแล้วปิด -->
+      
+      <!-- เปลี่ยน URL รูปภาพตรง src เป็นรูปคู่ของคุณ -->
+      <img src="img1.JPG" 
+           alt="Our Memory" 
+           class="w-full aspect-square object-cover border border-gray-200 pointer-events-none">
+      
+      <div class="text-center mt-5 text-gray-800 font-bold text-lg sm:text-xl">
+        รักบี๋มากๆนะคั้บบบบ 💖
+      </div>
+    </div>
+
+    <!-- ปุ่มกากบาทสำหรับปิด -->
+    <button class="absolute top-6 right-6 text-white text-4xl font-light hover:scale-110 transition-transform">
+      &times;
+    </button>
+  </div>
+
+  <!-- สคริปต์ควบคุมการทำงาน -->
   <script>
+    // ฟังก์ชันสำหรับเปิด-ปิด โพสต์อิท (โค้ดเดิม)
     function toggleMessage() {
       const unopened = document.getElementById('unopenedState');
       const opened = document.getElementById('openedState');
 
-      // ตรวจสอบว่าเปิดอยู่หรือเปล่า
       if (!opened.classList.contains('hidden')) {
-        // ถ้าเปิดอยู่ ให้ปิด (กลับไปหน้ากดเปิดอ่าน)
         opened.classList.add('hidden');
         opened.classList.remove('flex', 'fade-in');
-        
         unopened.classList.remove('hidden');
         unopened.classList.add('flex', 'fade-in');
       } else {
-        // ถ้าปิดอยู่ ให้เปิดข้อความ
         unopened.classList.add('hidden');
         unopened.classList.remove('flex', 'fade-in');
-        
         opened.classList.remove('hidden');
         opened.classList.add('flex', 'fade-in');
+      }
+    }
+
+    // ฟังก์ชันสำหรับเปิด-ปิด กรอบรูปโพลาลอยด์ (โค้ดใหม่)
+    function togglePolaroid() {
+      const overlay = document.getElementById('polaroidOverlay');
+      
+      if (overlay.classList.contains('hidden')) {
+        overlay.classList.remove('hidden');
+      } else {
+        overlay.classList.add('hidden');
       }
     }
   </script>
