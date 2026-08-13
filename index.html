@@ -1,152 +1,118 @@
 <!DOCTYPE html>
-<html lang="th" data-theme="valentine">
+<html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Anniversary 💖</title>
-  
-  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.10.2/dist/full.min.css" rel="stylesheet" type="text/css" />
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <style>
-    .post-it {
-      background-color: #fef08a;
-      box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.1);
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary Story</title>
     
-    .post-it:hover, .post-it:focus, .post-it:active {
-      transform: scale(1.03) rotate(0deg) translateY(-5px) !important;
-      box-shadow: 5px 15px 25px rgba(0, 0, 0, 0.15);
-    }
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        handwriting: ['Caveat', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
 
-    .fade-in {
-      animation: fadeIn 0.4s ease-out forwards;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .flower-emoji {
-      transition: transform 0.3s ease;
-    }
-    .flower-emoji:hover {
-      transform: scale(1.1) rotate(5deg);
-    }
-
-    /* สไตล์สำหรับกรอบรูปโพลาลอยด์ */
-    .polaroid {
-      background-color: #ffffff;
-      padding: 12px 12px 45px 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-      transform: rotate(-3deg);
-      transition: transform 0.3s ease;
-    }
-    .polaroid:hover {
-      transform: rotate(0deg) scale(1.02);
-    }
-
-    /* ซ่อน Scrollbar สำหรับเนื้อหาที่ยาวเกิน */
-    .hide-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .hide-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
+    <style>
+        body {
+            background-color: #f3f2ef;
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+    </style>
 </head>
-<body class="min-h-screen bg-base-200 flex items-center justify-center p-4 sm:p-8 font-sans overflow-x-hidden">
+<body class="min-h-screen flex items-center justify-center py-12">
 
-  <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 w-full max-w-5xl">
-    
-    <div class="relative z-10 flex flex-col items-center justify-center">
-      <span class="flower-emoji text-8xl sm:text-9xl md:text-[180px] leading-none drop-shadow-2xl cursor-pointer select-none" 
-            onclick="togglePolaroid()">
-        🌼
-      </span>
-      <span class="text-gray-500 text-sm mt-4 font-medium animate-pulse cursor-pointer" onclick="togglePolaroid()">
-        คลิกที่ดอกไม้สิ 👆
-      </span>
-    </div>
+    <!-- Container หลัก -->
+    <div class="relative w-full max-w-sm flex flex-col items-center">
 
-    <div id="postIt" 
-         class="post-it relative w-[90vw] max-w-[500px] aspect-square sm:w-[500px] sm:h-[500px] rounded-sm rounded-br-3xl flex flex-col items-center justify-center p-5 sm:p-8 cursor-pointer transform rotate-3 z-20"
-         onclick="toggleMessage()">
-      
-      <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-error shadow-md border-2 border-red-800 opacity-90"></div>
-
-      <div id="unopenedState" class="text-center w-full flex flex-col items-center justify-center h-full fade-in">
-        <div class="badge badge-error text-white gap-2 mb-4 p-3 sm:p-4 text-xs sm:text-sm font-bold shadow-sm">
-          <span class="text-base">💖</span> โน้ตปริศนา
+        <!-- กระดาษโน้ตด้านบน -->
+        <div class="bg-[#faf9f6] shadow-sm pt-10 pb-20 px-8 w-11/12 transform -rotate-3 rounded-sm border border-gray-100 z-0">
+            <p class="font-handwriting text-2xl leading-relaxed text-gray-800 text-center">
+                Happy Anniversary 2M My princess. you're now in your second month! I want to tell you that I love you very, very much!
+            </p>
         </div>
-        <p class="text-gray-800 font-medium text-base sm:text-lg animate-bounce mt-4">
-          กดเปิดอ่านสิ 👇
-        </p>
-      </div>
 
-      <div id="openedState" class="hidden text-center flex-col items-center justify-start sm:justify-center h-full w-full overflow-y-auto hide-scrollbar pt-4 sm:pt-0">
-        <h3 class="text-lg sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4 shrink-0">สุขสันต์วันครบรอบ! 🎉</h3>
-        <p class="text-gray-800 text-xs sm:text-base leading-relaxed font-medium pb-4">
-          ขอบคุณที่บี๋ที่น่ารักกับเค้ามาโดยตลอดน้าาา<br>
-          เธอคั้บบบถ้าได้อ่านโน๊ตนี้แล้วเค้าอยากจะบอกให้บี๋ว่า วันนี้ครบรอบ 2 เดือนแล้วนะคั้บบบเค้าอยากจะบอกกับบี๋ว่า ขอบคุณที่บี๋เข้ามาในชีวิตเค้านะคั้บบ เค้ามีความสุขมากๆ เค้าขอโทษบางครั้งที่เค้าทำให้บี๋ไม่สบายใจ แต่บี๋ไม่เคยที่จะเงียบเค้าขอบคุณบี๋มากๆนะคั้บบบ ครบรอบรอบนี้ เค้ามีของขวัญจะให้ด้วยแหละแต่เค้าไม่บอกหรอกว่าอะไร ถึงมันอาจไม่ได้แพงหรืออะไรมากแต่เค้าคิดมาหลายวันแล้วเค้าอยากจะให้จริงๆ ขอบคุณที่คอยเตือนเค้าเสมอนะ ขอบคุณที่ยังอยู่กับเค้าในทุกๆวันนะคั้บบบเค้ารักบี๋มากๆ ถึงจะงอแงบ่อยอันไหนไม่โอเครเค้าขอโทษนะคั้บบ เค้ารอเจอเธอไม่ไหวแล้วรอทุกวันเค้าอยากเจอทุกวันเค้าอยากพาเธอไปเที่ยวอยากพาเธอไปทุกๆที่เลยอยากให้บี๋ยิ้มเยอะๆเหนื่อยมากก็บอกเค้านะคั้บบบถึงช่วงนี้เค้าไม่ได้อยู่ใกล้ตัวแต่เค้าจะให้กำลังใจบี๋เสมอเลย บี๋ก้พักผ่อนนอนหลับให้เต็มอิ่มนะ เค้าสัญญาว่าเราจะไปด้วยกัน 💐<br>
-          <span class="block mt-2 font-bold text-error">รักตะเม๋อนะคั้บบ 💖</span>
-        </p>
-      </div>
-      
-    </div>
-  </div>
+        <!-- รูปที่ 1: เพิ่ม onclick="showPopup(...)" -->
+        <a href="#" onclick="event.preventDefault(); showPopup('เราก็เดินทางมาถึงเดือนที่ 2 แล้ว เค้าไม่มีอะไรจะบอกมากแต่เค้ารักเธอมากๆรักมากที่สุด เค้าขอโทษในบางสิ่งที่ทำให้แฟนไม่โอเครถ้าเค้าทำอะไรให้ไม่ถูกใจเค้าขอโทษนะคั้บบบ รักแฟนมากๆ')" class="block bg-white p-3 pb-4 shadow-md transform transition duration-300 hover:-translate-y-2 hover:shadow-xl hover:rotate-1 z-10 -mt-10 w-64 border border-gray-200 cursor-pointer">
+            <img src="1.png" alt="Art & Wave" class="w-full h-auto aspect-square object-cover mb-4">
+            <p class="font-handwriting text-2xl text-right text-gray-800 mr-2">Ant & Wave</p>
+        </a>
 
-  <div id="polaroidOverlay" 
-       class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm transition-opacity"
-       onclick="togglePolaroid()">
-    
-    <div class="polaroid fade-in w-72 sm:w-80 md:w-96 cursor-default" 
-         onclick="event.stopPropagation()"> <img src="img1.JPG" 
-           alt="Our Memory" 
-           class="w-full aspect-square object-cover border border-gray-200 pointer-events-none">
-      
-      <div class="text-center mt-5 text-gray-800 font-bold text-lg sm:text-xl">
-        รักบี๋มากๆนะคั้บบบบ 💖
-      </div>
+        <!-- รูปที่ 2: เพิ่ม onclick="showPopup(...)" -->
+        <a href="#" onclick="event.preventDefault(); showPopup('วันที่ 14.08.67 เป็นวันที่ดีมากๆ เลยเนอะ 🥰')" class="block bg-white p-3 pb-4 shadow-md transform transition duration-300 hover:-translate-y-2 hover:shadow-xl hover:-rotate-1 z-20 mt-6 w-64 border border-gray-200 cursor-pointer">
+            <img src="2.jpg" alt="14.08.67" class="w-full h-auto aspect-square object-cover mb-4">
+            <p class="font-handwriting text-2xl text-right text-gray-800 mr-2">14.08.67</p>
+        </a>
+
+        <!-- รูปที่ 3: เพิ่ม onclick="showPopup(...)" -->
+        <a href="#" onclick="event.preventDefault(); showPopup('I love you more than anything! 😘')" class="block bg-white p-3 pb-4 shadow-md transform transition duration-300 hover:-translate-y-2 hover:shadow-xl hover:rotate-1 z-30 mt-6 w-64 border border-gray-200 cursor-pointer">
+            <img src="3.png" alt="I love you!" class="w-full h-auto aspect-square object-cover mb-4">
+            <p class="font-handwriting text-2xl text-right text-gray-800 mr-2">I love you!</p>
+        </a>
+
     </div>
 
-    <button class="absolute top-6 right-6 text-white text-4xl font-light hover:scale-110 transition-transform">
-      &times;
-    </button>
-  </div>
+    <!-- ส่วนของ Popup (Modal) ที่จะถูกซ่อนไว้ตอนแรก -->
+    <div id="popup-modal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50 transition-opacity opacity-0 duration-300">
+        <!-- กล่องข้อความ Popup ดีไซน์กระดาษโน้ต -->
+        <div id="popup-box" class="bg-[#faf9f6] p-8 pb-10 w-10/12 max-w-sm rounded-sm shadow-2xl transform scale-95 transition-transform duration-300 border border-gray-100 flex flex-col items-center relative">
+            <p id="popup-text" class="font-handwriting text-3xl leading-relaxed text-gray-800 text-center mb-6 mt-4">
+                <!-- ข้อความจะมาแทรกตรงนี้ผ่าน JavaScript -->
+            </p>
+            <button onclick="closePopup()" class="px-6 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-full font-sans text-sm transition-colors shadow-sm">
+                ปิด
+            </button>
+        </div>
+    </div>
 
-  <script>
-    // ฟังก์ชันสำหรับเปิด-ปิด โพสต์อิท
-    function toggleMessage() {
-      const unopened = document.getElementById('unopenedState');
-      const opened = document.getElementById('openedState');
+    <!-- JavaScript สำหรับควบคุมการเปิด/ปิด Popup -->
+    <script>
+        function showPopup(message) {
+            const modal = document.getElementById('popup-modal');
+            const popupBox = document.getElementById('popup-box');
+            const popupText = document.getElementById('popup-text');
+            
+            // นำข้อความที่ส่งมา ไปใส่ใน Popup
+            popupText.innerHTML = message;
+            
+            // แสดง Modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // สร้างเอฟเฟกต์เฟดอิน
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                popupBox.classList.remove('scale-95');
+                popupBox.classList.add('scale-100');
+            }, 10);
+        }
 
-      if (!opened.classList.contains('hidden')) {
-        opened.classList.add('hidden');
-        opened.classList.remove('flex', 'fade-in');
-        unopened.classList.remove('hidden');
-        unopened.classList.add('flex', 'fade-in');
-      } else {
-        unopened.classList.add('hidden');
-        unopened.classList.remove('flex', 'fade-in');
-        opened.classList.remove('hidden');
-        opened.classList.add('flex', 'fade-in');
-      }
-    }
-
-    // ฟังก์ชันสำหรับเปิด-ปิด กรอบรูปโพลาลอยด์
-    function togglePolaroid() {
-      const overlay = document.getElementById('polaroidOverlay');
-      
-      if (overlay.classList.contains('hidden')) {
-        overlay.classList.remove('hidden');
-      } else {
-        overlay.classList.add('hidden');
-      }
-    }
-  </script>
+        function closePopup() {
+            const modal = document.getElementById('popup-modal');
+            const popupBox = document.getElementById('popup-box');
+            
+            // สร้างเอฟเฟกต์เฟดเอาท์
+            modal.classList.add('opacity-0');
+            popupBox.classList.remove('scale-100');
+            popupBox.classList.add('scale-95');
+            
+            // ซ่อน Modal หลังจากแสดงเอฟเฟกต์เสร็จ
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 300);
+        }
+    </script>
 
 </body>
 </html>
